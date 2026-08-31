@@ -574,14 +574,18 @@
         </button>
 
         <!-- Visual Content to Capture as Image (Logo, Title, QR Pass, Footer) -->
-        <div id="share-card-content" class="rounded-2xl p-1 sm:p-2">
+        <div
+          id="share-card-content"
+          style="background: linear-gradient(135deg, #0f172a 0%, #020617 100%); border-radius: 1.5rem; padding: 1.5rem 1.25rem; border: 1px solid rgba(255, 255, 255, 0.12);"
+          class="relative overflow-hidden text-stone-200"
+        >
           <!-- Card Header -->
           <div class="text-center">
-            <div class="mx-auto mb-3.5 inline-flex items-center justify-center rounded-2xl bg-white/95 px-3 py-1.5 shadow-md">
+            <div class="mx-auto mb-3 flex items-center justify-center">
               <img
                 src="assets/images/sing65-logo.png"
                 alt="Sing 65 Logo"
-                class="h-9 w-auto object-contain"
+                style="height: 3.25rem; width: auto; object-fit: contain; border-radius: 50%; background: transparent; display: block;"
               />
             </div>
             <h2 id="share-modal-title" class="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
@@ -1305,12 +1309,15 @@
         if (waBtn) waBtn.disabled = true;
 
         try {
-          // Render the card to canvas with html2canvas
+          // Wait 350ms to ensure all custom web fonts and images are 100% loaded
+          await new Promise((resolve) => setTimeout(resolve, 350));
+
+          // Render the card to canvas with supercharged html2canvas settings
           const canvas = await html2canvas(cardElement, {
-            backgroundColor: "#0d0f17",
-            scale: 2,
+            scale: 3,
             useCORS: true,
-            logging: false
+            allowTaint: true,
+            backgroundColor: '#020617'
           });
 
           // Convert canvas to blob and File object
