@@ -581,11 +581,11 @@
         >
           <!-- Card Header -->
           <div class="text-center">
-            <div class="mx-auto mb-3 flex items-center justify-center">
+            <div style="width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 6px; margin: 0 auto 0.85rem; box-shadow: 0 4px 14px rgba(0,0,0,0.35);">
               <img
                 src="assets/images/sing65-logo.png"
                 alt="Sing 65 Logo"
-                style="height: 3.25rem; width: auto; object-fit: contain; border-radius: 50%; background: transparent; display: block;"
+                style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0; display: block;"
               />
             </div>
             <h2 id="share-modal-title" class="font-sans text-lg sm:text-xl font-semibold tracking-[0.2em] text-white uppercase">
@@ -609,19 +609,17 @@
               />
               <!-- Centered Sing 65 Logo Badge -->
               <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white p-1 shadow-[0_2px_10px_rgba(0,0,0,0.3)] ring-2 ring-white">
-                  <img
-                    src="assets/images/sing65-logo.png"
-                    alt="Sing 65"
-                    class="h-full w-full object-contain"
-                  />
-                </div>
+                <img
+                  src="assets/images/sing65-logo.png"
+                  alt="Sing 65"
+                  style="width: 45px; height: 45px; object-fit: contain; background: white; border-radius: 8px; padding: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.25);"
+                />
               </div>
             </div>
-            <span class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Instant Mobile Directory Pass
-            </span>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px;" class="mt-3.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-[10px] uppercase tracking-widest text-emerald-300">
+              <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: #34d399; margin: 0; flex-shrink: 0;" class="animate-pulse"></span>
+              <span style="line-height: 1;">Instant Mobile Directory Pass</span>
+            </div>
           </div>
 
           <!-- Footer Text -->
