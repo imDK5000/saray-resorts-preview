@@ -24,6 +24,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
       html,
       body {
@@ -572,69 +573,71 @@
           </svg>
         </button>
 
-        <!-- Card Header -->
-        <div class="text-center">
-          <div class="mx-auto mb-3.5 inline-flex items-center justify-center rounded-2xl bg-white/95 px-3 py-1.5 shadow-md">
-            <img
-              src="assets/images/sing65-logo.png"
-              alt="Sing 65 Logo"
-              class="h-9 w-auto object-contain"
-            />
+        <!-- Visual Content to Capture as Image (Logo, Title, QR Pass, Footer) -->
+        <div id="share-card-content" class="rounded-2xl p-1 sm:p-2">
+          <!-- Card Header -->
+          <div class="text-center">
+            <div class="mx-auto mb-3.5 inline-flex items-center justify-center rounded-2xl bg-white/95 px-3 py-1.5 shadow-md">
+              <img
+                src="assets/images/sing65-logo.png"
+                alt="Sing 65 Logo"
+                class="h-9 w-auto object-contain"
+              />
+            </div>
+            <h2 id="share-modal-title" class="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
+              SING 65 GROUP OF HOTELS
+            </h2>
+            <p class="mt-1 text-xs font-light tracking-wide text-stone-300">
+              Explore Our Luxury Munnar Resorts &amp; Book Direct
+            </p>
           </div>
-          <h2 id="share-modal-title" class="font-display text-2xl font-medium tracking-tight text-white sm:text-3xl">
-            SING 65 GROUP OF HOTELS
-          </h2>
-          <p class="mt-1 text-xs font-light tracking-wide text-stone-300">
-            Explore Our Luxury Munnar Resorts &amp; Book Direct
+
+          <!-- QR Code Frame with Centered Sing 65 Logo -->
+          <div class="my-5 flex flex-col items-center">
+            <div class="relative rounded-2xl border border-white/20 bg-white p-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+              <img
+                id="share-qr-image"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;ecc=H&amp;data=https://saray-resorts-preview.vercel.app"
+                crossorigin="anonymous"
+                alt="Scan QR code to view Sing 65 Resorts directory"
+                class="block h-44 w-44 rounded-lg object-contain sm:h-48 sm:w-48"
+                loading="eager"
+              />
+              <!-- Centered Sing 65 Logo Badge -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white p-1 shadow-[0_2px_10px_rgba(0,0,0,0.3)] ring-2 ring-white">
+                  <img
+                    src="assets/images/sing65-logo.png"
+                    alt="Sing 65"
+                    class="h-full w-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+            <span class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Instant Mobile Directory Pass
+            </span>
+          </div>
+
+          <!-- Footer Text -->
+          <p class="text-center text-xs leading-relaxed text-stone-400">
+            Scan or share this pass to view all destinations, photo galleries, and direct contacts.
           </p>
         </div>
 
-        <!-- QR Code Frame with Centered Sing 65 Logo -->
-        <div class="my-6 flex flex-col items-center">
-          <div class="relative rounded-2xl border border-white/20 bg-white p-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
-            <img
-              id="share-qr-image"
-              src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;ecc=H&amp;data=https://saray-resorts-preview.vercel.app"
-              alt="Scan QR code to view Sing 65 Resorts directory"
-              class="block h-44 w-44 rounded-lg object-contain sm:h-48 sm:w-48"
-              loading="eager"
-            />
-            <!-- Centered Sing 65 Logo Badge -->
-            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white p-1 shadow-[0_2px_10px_rgba(0,0,0,0.3)] ring-2 ring-white">
-                <img
-                  src="assets/images/sing65-logo.png"
-                  alt="Sing 65 Logo"
-                  class="h-full w-full object-contain"
-                />
-              </div>
-            </div>
-          </div>
-          <span class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-emerald-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Instant Mobile Directory Pass
-          </span>
-        </div>
-
-        <!-- Footer Text -->
-        <p class="text-center text-xs leading-relaxed text-stone-400">
-          Scan or share this pass to view all destinations, photo galleries, and direct contacts.
-        </p>
-
         <!-- Action Buttons -->
         <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
-          <a
+          <button
+            type="button"
             id="share-whatsapp-btn"
-            href="https://api.whatsapp.com/send?text=Explore%20SING%2065%20Group%20of%20Hotels%20Munnar%20Directory:%20https://saray-resorts-preview.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-600/20 px-4 py-2.5 text-xs font-medium tracking-wide text-emerald-100 backdrop-blur-md transition hover:bg-emerald-600/35 active:scale-[0.98]"
+            class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-600/20 px-4 py-2.5 text-xs font-medium tracking-wide text-emerald-100 backdrop-blur-md transition hover:bg-emerald-600/35 active:scale-[0.98] disabled:opacity-60"
           >
-            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <svg id="wa-btn-icon" class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.04 2a9.9 9.9 0 00-8.5 14.9L2 22l5.25-1.48A9.94 9.94 0 1012.04 2zm5.78 14.17c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.14-.2-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.24-.28.64-.4.86-.4h.62c.2 0 .47-.04.73.56.27.63.9 2.2.98 2.36.08.16.13.35.02.56-.1.22-.16.35-.31.54-.16.2-.33.44-.47.59-.16.16-.32.34-.14.66.18.32.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.5 1.54.32.16.52.13.71-.08.2-.22.82-.96 1.04-1.29.22-.32.44-.27.74-.16.3.1 1.9.9 2.23 1.06.32.16.54.24.62.38.08.13.08.77-.16 1.45z" />
             </svg>
-            <span>Share via WhatsApp</span>
-          </a>
+            <span id="wa-btn-text">Share via WhatsApp</span>
+          </button>
 
           <button
             type="button"
@@ -1288,6 +1291,72 @@
         if (!modal.classList.contains("is-open")) {
           document.body.classList.remove("modal-locked");
         }
+      }
+
+      // Share Card Image Function
+      async function shareCardImage() {
+        const cardElement = document.getElementById("share-card-content");
+        const waBtn = document.getElementById("share-whatsapp-btn");
+        const waText = document.getElementById("wa-btn-text");
+        if (!cardElement) return;
+
+        const origText = waText ? waText.textContent : "Share via WhatsApp";
+        if (waText) waText.textContent = "Generating Pass...";
+        if (waBtn) waBtn.disabled = true;
+
+        try {
+          // Render the card to canvas with html2canvas
+          const canvas = await html2canvas(cardElement, {
+            backgroundColor: "#0d0f17",
+            scale: 2,
+            useCORS: true,
+            logging: false
+          });
+
+          // Convert canvas to blob and File object
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          const file = new File([blob], "sing65-directory-pass.png", { type: "image/png" });
+
+          const shareUrl = "https://saray-resorts-preview.vercel.app";
+          const shareText = "Explore Our Luxury Munnar Resorts: " + shareUrl;
+
+          // Check if Web Share API supports file sharing (Mobile devices)
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "SING 65 Hotels",
+              text: shareText
+            });
+          } else {
+            // Desktop fallback: Trigger automatic image download
+            const downloadLink = document.createElement("a");
+            downloadLink.download = "sing65-directory-pass.png";
+            downloadLink.href = canvas.toDataURL("image/png");
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+
+            // Open WhatsApp Web with prefilled message
+            const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
+            window.open(waShareUrl, "_blank", "noopener,noreferrer");
+
+            alert("Card downloaded! You can now attach it in WhatsApp Web.");
+          }
+        } catch (err) {
+          console.error("Error generating share card:", err);
+          // Fallback to text link if image render encounters any error
+          const shareUrl = "https://saray-resorts-preview.vercel.app";
+          const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent("Explore SING 65 Group of Hotels Munnar Directory: " + shareUrl);
+          window.open(waShareUrl, "_blank", "noopener,noreferrer");
+        } finally {
+          if (waText) waText.textContent = origText;
+          if (waBtn) waBtn.disabled = false;
+        }
+      }
+
+      const shareWhatsAppBtn = document.getElementById("share-whatsapp-btn");
+      if (shareWhatsAppBtn) {
+        shareWhatsAppBtn.addEventListener("click", shareCardImage);
       }
 
       openShareBtn.addEventListener("click", openShareModal);
