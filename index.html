@@ -24,7 +24,6 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
       html,
       body {
@@ -1297,69 +1296,40 @@
         }
       }
 
-      // Share Card Image Function
+      // Share Card Image Function (Static High-Res Pass)
       async function shareCardImage() {
-        const cardElement = document.getElementById("share-card-content");
         const waBtn = document.getElementById("share-whatsapp-btn");
         const waText = document.getElementById("wa-btn-text");
-        if (!cardElement) return;
-
         const origText = waText ? waText.textContent : "Share via WhatsApp";
-        if (waText) waText.textContent = "Generating Pass...";
+        if (waText) waText.textContent = "Preparing Pass...";
         if (waBtn) waBtn.disabled = true;
 
         try {
-          // Wait 350ms to ensure all custom web fonts and images are 100% loaded
-          await new Promise((resolve) => setTimeout(resolve, 350));
-
-          // Render the card to canvas with supercharged html2canvas settings
-          const canvas = await html2canvas(cardElement, {
-            scale: 3,
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: '#020617'
-          });
-
-          // Convert canvas to blob and File object
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-          const file = new File([blob], "sing65-directory-pass.png", { type: "image/png" });
+          const response = await fetch('assets/share-card.jpg');
+          const blob = await response.blob();
+          const file = new File([blob], 'sing65-directory-pass.jpg', { type: blob.type || 'image/jpeg' });
 
           const shareUrl = "https://saray-resorts-preview.vercel.app";
           const shareText = "Explore Our Luxury Munnar Resorts: " + shareUrl;
 
-          const triggerDesktopFallback = () => {
-            const downloadLink = document.createElement("a");
-            downloadLink.download = "sing65-directory-pass.png";
-            downloadLink.href = canvas.toDataURL("image/png");
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            document.body.removeChild(downloadLink);
-
-            const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
-            window.open(waShareUrl, "_blank", "noopener,noreferrer");
-
-            alert("Card downloaded! You can now attach it in WhatsApp Web.");
-          };
-
-          // Check if Web Share API supports file sharing (Mobile devices)
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({
-                files: [file],
-                title: "SING 65 Hotels",
-                text: shareText
-              });
-            } catch (shareErr) {
-              if (shareErr.name !== "AbortError") {
-                triggerDesktopFallback();
-              }
-            }
+            await navigator.share({
+              files: [file],
+              title: 'SING 65 Hotels',
+              text: shareText
+            });
           } else {
-            triggerDesktopFallback();
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'sing65-directory-pass.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert('Card downloaded! You can now attach it directly in WhatsApp Web.');
           }
         } catch (err) {
-          console.error("Error generating share card:", err);
-          // Fallback to text link if image render encounters any error
+          console.error('Error sharing the image:', err);
           const shareUrl = "https://saray-resorts-preview.vercel.app";
           const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent("Explore SING 65 Group of Hotels Munnar Directory: " + shareUrl);
           window.open(waShareUrl, "_blank", "noopener,noreferrer");
